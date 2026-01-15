@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sleepy Panda Monthly Alert Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EF4444", // Using a vibrant red/coral as the primary accent based on the bars
+                        "background-light": "#F3F4F6", // Light mode fallback
+                        "background-dark": "#1e1e2d", // Deep dark background
+                        "surface-dark": "#27293d", // Card background
+                        "surface-light": "#ffffff", // Light mode card
+                        "nav-dark": "#1a1a2e",
+                        "accent-blue": "#2d2d44"
+                    },
+                    fontFamily: {
+                        display: ["Poppins", "sans-serif"],
+                        sans: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #27293d; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B5563; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6B7280; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-gray-800 dark:text-gray-200 transition-colors duration-300 min-h-screen">
+<nav class="sticky top-0 z-50 bg-white dark:bg-[#1a1a2e] border-b border-gray-200 dark:border-gray-800 px-6 py-4 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-6">
+<button class="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-white transition-colors">
+<span class="material-icons-outlined text-3xl">menu</span>
+</button>
+<div class="flex items-center space-x-3">
+<div class="relative">
+<span class="material-icons-outlined text-3xl dark:text-white">pest_control_rodent</span>
+<span class="absolute -top-2 -right-2 text-xs font-bold text-gray-500 dark:text-gray-400">zZ</span>
+</div>
+<span class="text-xl font-bold tracking-wide dark:text-white">Sleepy Panda</span>
+</div>
+</div>
+<div class="hidden md:flex flex-1 max-w-lg mx-8">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons-outlined text-gray-400">search</span>
+</span>
+<input class="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-700 rounded-xl leading-5 bg-gray-50 dark:bg-[#27293d] text-gray-900 dark:text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-colors" placeholder="Search" type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="h-10 w-10 rounded-full bg-gray-300 dark:bg-gray-500 flex items-center justify-center overflow-hidden">
+<span class="material-icons-outlined text-gray-50 dark:text-gray-300 text-2xl">person</span>
+</div>
+<span class="hidden sm:block text-sm font-medium text-gray-700 dark:text-gray-300">Halo, Anthony</span>
+</div>
+</div>
+</nav>
+<main class="p-6 md:p-8 max-w-screen-2xl mx-auto space-y-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">Total Users</h3>
+<div class="flex items-center space-x-4">
+<div class="p-2 rounded-lg border border-gray-300 dark:border-gray-600">
+<span class="material-icons-outlined text-3xl dark:text-gray-200">person_outline</span>
+</div>
+<span class="text-3xl font-bold dark:text-white">3800</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">Insomnia Cases</h3>
+<div class="flex items-center space-x-4">
+<div class="p-2 rounded-lg border border-gray-300 dark:border-gray-600">
+<span class="material-icons-outlined text-3xl text-primary">person_off</span>
+</div>
+<span class="text-3xl font-bold dark:text-white">800</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">Time to Sleep</h3>
+<div class="flex items-center space-x-4">
+<div class="p-2 rounded-lg border border-gray-300 dark:border-gray-600">
+<span class="material-icons-outlined text-3xl dark:text-gray-200">schedule</span>
+</div>
+<span class="text-3xl font-bold dark:text-white">140 min</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">Average Sleep Time</h3>
+<div class="flex items-center space-x-4">
+<div class="p-2 rounded-lg border border-gray-300 dark:border-gray-600">
+<span class="material-icons-outlined text-3xl dark:text-gray-200">watch_later</span>
+</div>
+<span class="text-3xl font-bold dark:text-white">5.0 h</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-4">
+<div class="flex justify-end mb-2">
+<div class="relative inline-block text-left">
+<button class="inline-flex justify-center w-full rounded-md border border-gray-300 dark:border-gray-700 shadow-sm px-4 py-2 bg-surface-light dark:bg-surface-dark text-sm font-medium text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-opacity-90 focus:outline-none" type="button">
+                            Monthly
+                            <span class="material-icons-outlined ml-2 -mr-1 h-5 w-5">expand_more</span>
+</button>
+</div>
+</div>
+<div class="bg-[#2d2d44] dark:bg-[#27293d] rounded-2xl p-6 md:p-8 shadow-lg relative h-[600px] flex flex-col">
+<div class="flex justify-between items-start mb-8">
+<div>
+</div>
+<div class="relative">
+<button class="flex items-center text-sm text-gray-300 bg-[#3a3a52] hover:bg-[#4a4a66] px-3 py-1.5 rounded-lg transition-colors">
+                                Agustus 2023
+                                <span class="material-icons-outlined text-sm ml-1">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<div class="flex flex-1 relative">
+<div class="flex flex-col justify-between h-[85%] text-gray-400 text-sm pr-4 py-4 mb-8">
+<span>Users</span>
+<span>2500</span>
+<span>2000</span>
+<span>1000</span>
+<span>100</span>
+<span>10</span>
+<span>0</span>
+</div>
+<div class="flex-1 flex items-end justify-between px-2 h-[85%] pb-4 mb-8 relative border-l border-b border-gray-600/30">
+<div class="w-12 bg-primary/80 dark:bg-primary/70 rounded-t-sm hover:opacity-100 transition-all cursor-pointer h-[35%] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">950</div>
+</div>
+<div class="w-12 bg-primary/80 dark:bg-primary/70 rounded-t-sm hover:opacity-100 transition-all cursor-pointer h-[15%] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">100</div>
+</div>
+<div class="w-12 bg-primary/80 dark:bg-primary/70 rounded-t-sm hover:opacity-100 transition-all cursor-pointer h-[35%] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">980</div>
+</div>
+<div class="w-12 bg-primary rounded-t-sm hover:opacity-90 transition-all cursor-pointer h-[55%] shadow-[0_0_15px_rgba(239,68,68,0.5)] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">2200</div>
+</div>
+<div class="w-12 bg-primary/90 rounded-t-sm hover:opacity-100 transition-all cursor-pointer h-[48%] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">1900</div>
+</div>
+<div class="w-12 bg-primary/80 dark:bg-primary/70 rounded-t-sm hover:opacity-100 transition-all cursor-pointer h-[35%] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">950</div>
+</div>
+<div class="w-12 bg-primary/80 dark:bg-primary/70 rounded-t-sm hover:opacity-100 transition-all cursor-pointer h-[28%] relative group">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">800</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between pl-16 pr-2 text-gray-400 text-sm absolute bottom-8 left-0 right-0 px-12">
+<span>22:00</span>
+<span>23:00</span>
+<span>00:00</span>
+<span>01:00</span>
+<span>02:00</span>
+<span>03:00</span>
+<span>03:00</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1 space-y-4">
+<div class="bg-gray-800 dark:bg-[#1f1f33] rounded-lg p-3 text-center mb-4">
+<h2 class="text-white font-bold text-lg tracking-wide">Alert Insomnia Terbaru</h2>
+</div>
+<div class="space-y-4 h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+<div class="bg-[#3b3b55] dark:bg-[#2d2d44] rounded-xl p-4 border-l-4 border-primary shadow-md">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs text-gray-400">10 September 2023</span>
+<span class="text-xs text-gray-400">30 menit yang lalu</span>
+</div>
+<div class="flex items-start space-x-3 mb-3">
+<div class="mt-1">
+<span class="material-icons-outlined text-primary text-2xl animate-pulse">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center space-x-2 mb-1">
+<span class="text-lg">😁</span>
+<span class="text-sm text-gray-200">User ID #12145</span>
+</div>
+<div class="flex items-center space-x-2 text-xs text-gray-400">
+<span class="material-icons-outlined text-primary text-sm">alarm</span>
+<span>Average Durasi tidur <br/> <span class="text-white font-semibold">1 Jam 30 Menit</span></span>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded px-2 py-1 text-center">
+<p class="text-xs text-white">Tidak Tidur selama 29 jam terakhir</p>
+</div>
+</div>
+<div class="bg-[#3b3b55] dark:bg-[#2d2d44] rounded-xl p-4 border-l-4 border-primary shadow-md">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs text-gray-400">24 Agustus 2023</span>
+<span class="text-xs text-gray-400">17 hari yang lalu</span>
+</div>
+<div class="flex items-start space-x-3 mb-3">
+<div class="mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_none</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center space-x-2 mb-1">
+<span class="text-lg">😁</span>
+<span class="text-sm text-gray-200">User ID #17308</span>
+</div>
+<div class="flex items-center space-x-2 text-xs text-gray-400">
+<span class="material-icons-outlined text-primary text-sm">alarm</span>
+<span>Average Durasi tidur <br/> <span class="text-white font-semibold">1 Jam 15 Menit</span></span>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded px-2 py-1 text-center">
+<p class="text-xs text-white">Tidak Tidur selama 34 jam terakhir</p>
+</div>
+</div>
+<div class="bg-[#3b3b55] dark:bg-[#2d2d44] rounded-xl p-4 border-l-4 border-primary shadow-md">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs text-gray-400">13 Juli 2023</span>
+<span class="text-xs text-gray-400">57 hari yang lalu</span>
+</div>
+<div class="flex items-start space-x-3 mb-3">
+<div class="mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_none</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center space-x-2 mb-1">
+<span class="text-lg">😁</span>
+<span class="text-sm text-gray-200">User ID #18432</span>
+</div>
+<div class="flex items-center space-x-2 text-xs text-gray-400">
+<span class="material-icons-outlined text-primary text-sm">alarm</span>
+<span>Average Durasi tidur <br/> <span class="text-white font-semibold">1 Jam 25 Menit</span></span>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded px-2 py-1 text-center">
+<p class="text-xs text-white">Tidak Tidur selama 32 jam terakhir</p>
+</div>
+</div>
+<div class="bg-[#3b3b55] dark:bg-[#2d2d44] rounded-xl p-4 border-l-4 border-primary shadow-md">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs text-gray-400">20 Juni 2023</span>
+<span class="text-xs text-gray-400">80 hari yang lalu</span>
+</div>
+<div class="flex items-start space-x-3 mb-3">
+<div class="mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_none</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center space-x-2 mb-1">
+<span class="text-lg">😁</span>
+<span class="text-sm text-gray-200">User ID #28173</span>
+</div>
+<div class="flex items-center space-x-2 text-xs text-gray-400">
+<span class="material-icons-outlined text-primary text-sm">alarm</span>
+<span>Average Durasi tidur <br/> <span class="text-white font-semibold">1 Jam 40 Menit</span></span>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded px-2 py-1 text-center">
+<p class="text-xs text-white">Tidak Tidur selama 36 jam terakhir</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to toggle dark mode for testing purposes if user wants to switch manually
+        // In a real app, this would check system preferences or local storage
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.add('dark') // Defaulting to dark as per screenshot
+        }
+    </script>
+
+</body></html>

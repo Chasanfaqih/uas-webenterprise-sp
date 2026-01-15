@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sleepy Panda Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#C86B74", // Muted pink/red from chart
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#15162D", // Deep Navy
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1F213E", // Medium Navy
+                        "card-light": "#E5E7EB",
+                        "card-dark": "#2D3055", // Lighter Navy for inner cards
+                        "text-main-light": "#1F2937",
+                        "text-main-dark": "#E2E2E7",
+                        "text-muted-light": "#6B7280",
+                        "text-muted-dark": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        display: ["Poppins", "sans-serif"],
+                        body: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #15162D; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D3055; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300 min-h-screen">
+<nav class="w-full px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<button class="text-text-main-light dark:text-white hover:text-primary transition-colors">
+<span class="material-symbols-rounded text-3xl">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden">
+<span class="text-2xl">🐼</span>
+</div>
+<span class="text-xl font-bold tracking-tight hidden sm:block">Sleepy Panda</span>
+</div>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-rounded text-text-muted-dark">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl border-none bg-white dark:bg-card-dark text-sm focus:ring-2 focus:ring-primary placeholder-text-muted-dark dark:text-white shadow-sm" placeholder="Search" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex flex-col items-end text-sm">
+<span class="text-text-muted-light dark:text-gray-300">Halo, Anthony</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-400 overflow-hidden border-2 border-white dark:border-surface-dark">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1_zBm3OrviqDsuKeLd1dT1N2R8E3TgWIOgwmXgLL286aREt3UJQknqcuswE_FphSNPVI0b1FYLCvPpmEYJSNHPWY2R4fGzkG9_6Qho4_lLbYriXMHbZar3jJMdkP34cP-3sVLHq2eOmDAhuaUKnDAQ5wlRyWcCKv0lqdQjEaWaOkeil2ohHcjuvMKEHsRek1XTWpBySXVWkl1Vmy4NLSrnWNMePWdGkg0j8g0OTzaMD4Kku00vB7xdk5GqXUSUDyqzy3h_u0P"/>
+</div>
+</div>
+</nav>
+<main class="container mx-auto px-4 pb-8">
+<div class="text-center py-6">
+<h1 class="text-2xl font-bold">Jurnal Tidur Report</h1>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-lg min-h-[600px] relative">
+<div class="absolute top-6 right-6 z-10">
+<div class="relative inline-block text-left">
+<button class="bg-card-dark text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-opacity-90 transition">
+                        Monthly
+                        <span class="material-symbols-rounded text-lg">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 lg:mt-4">
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-gray-100 dark:bg-card-dark rounded-xl p-6 shadow-sm">
+<div class="text-center mb-6">
+<h3 class="text-sm font-semibold text-text-main-light dark:text-white">Juni 2023</h3>
+</div>
+<div class="flex items-center">
+<div class="w-1/3 flex flex-col items-center justify-center border-r border-gray-300 dark:border-gray-600 pr-4">
+<div class="text-4xl mb-1">😄</div>
+<span class="text-xs text-text-muted-light dark:text-gray-400 font-medium">User</span>
+<span class="text-lg font-bold">5000</span>
+</div>
+<div class="w-2/3 pl-6 grid grid-cols-2 gap-y-6 gap-x-2">
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-red-400 text-lg mt-0.5">schedule</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Average<br/>Durasi tidur</span>
+<span class="text-xs font-bold mt-1">8 jam 2 menit</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-yellow-400 text-lg mt-0.5">star</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Total<br/>Durasi tidur</span>
+<span class="text-xs font-bold mt-1">60 jam 51 menit</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-blue-400 text-lg mt-0.5">bed</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Average<br/>Mulai tidur</span>
+<span class="text-xs font-bold mt-1">21:58</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-orange-400 text-lg mt-0.5">wb_sunny</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Average<br/>Bangun tidur</span>
+<span class="text-xs font-bold mt-1">07:10</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gray-100 dark:bg-card-dark rounded-xl p-6 shadow-sm">
+<div class="text-center mb-6">
+<h3 class="text-sm font-semibold text-text-main-light dark:text-white">Mei 2023</h3>
+</div>
+<div class="flex items-center">
+<div class="w-1/3 flex flex-col items-center justify-center border-r border-gray-300 dark:border-gray-600 pr-4">
+<div class="text-4xl mb-1">😁</div>
+<span class="text-xs text-text-muted-light dark:text-gray-400 font-medium">User</span>
+<span class="text-lg font-bold">8000</span>
+</div>
+<div class="w-2/3 pl-6 grid grid-cols-2 gap-y-6 gap-x-2">
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-red-400 text-lg mt-0.5">schedule</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Average<br/>Durasi tidur</span>
+<span class="text-xs font-bold mt-1">7 jam 35 menit</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-yellow-400 text-lg mt-0.5">star</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Total<br/>Durasi tidur</span>
+<span class="text-xs font-bold mt-1">63 jam 18 menit</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-blue-400 text-lg mt-0.5">bed</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Average<br/>Mulai tidur</span>
+<span class="text-xs font-bold mt-1">22:48</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-rounded text-orange-400 text-lg mt-0.5">wb_sunny</span>
+<div class="flex flex-col">
+<span class="text-[10px] leading-tight text-text-muted-light dark:text-gray-400">Average<br/>Bangun tidur</span>
+<span class="text-xs font-bold mt-1">06:40</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col h-full mt-8 lg:mt-0 relative">
+<div class="absolute top-0 right-0 z-10">
+<div class="relative inline-block text-left">
+<button class="bg-transparent text-text-main-light dark:text-white px-3 py-1 text-xs font-medium flex items-center gap-1 hover:text-primary transition">
+                                Juni 2023
+                                <span class="material-symbols-rounded text-base">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<div class="flex-grow flex items-end pt-12 pb-2 pl-2">
+<div class="flex flex-col justify-between h-full text-xs text-text-muted-light dark:text-gray-400 pr-4 pb-8 h-[300px]">
+<span>10j</span>
+<span>8j</span>
+<span>6j</span>
+<span>4j</span>
+<span>2j</span>
+<span>0j</span>
+</div>
+<div class="flex-grow h-[300px] flex items-end justify-around border-l border-b border-gray-300 dark:border-gray-600 relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-transparent"></div> 
+</div>
+<div class="flex flex-col items-center gap-2 group w-12 sm:w-16">
+<div class="w-full bg-primary rounded-t-sm transition-all duration-500 hover:opacity-80 relative" style="height: 150px;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition shadow-md whitespace-nowrap pointer-events-none">
+                                        5.2 Jam
+                                    </div>
+</div>
+<span class="text-xs text-text-muted-light dark:text-gray-400">Week 1</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-12 sm:w-16">
+<div class="w-full bg-primary rounded-t-sm transition-all duration-500 hover:opacity-80 relative" style="height: 120px;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition shadow-md whitespace-nowrap pointer-events-none">
+                                        4.1 Jam
+                                    </div>
+</div>
+<span class="text-xs text-text-muted-light dark:text-gray-400">Week 2</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-12 sm:w-16">
+<div class="w-full bg-primary rounded-t-sm transition-all duration-500 hover:opacity-80 relative" style="height: 200px;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition shadow-md whitespace-nowrap pointer-events-none">
+                                        7.8 Jam
+                                    </div>
+</div>
+<span class="text-xs text-text-muted-light dark:text-gray-400">Week 3</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-12 sm:w-16">
+<div class="w-full bg-primary rounded-t-sm transition-all duration-500 hover:opacity-80 relative" style="height: 200px;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition shadow-md whitespace-nowrap pointer-events-none">
+                                        7.9 Jam
+                                    </div>
+</div>
+<span class="text-xs text-text-muted-light dark:text-gray-400">Week 4</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple logic to toggle dark mode for testing purposes, 
+        // though user requested output to just follow system or class.
+        // We ensure "dark" class is on html to match screenshot primarily.
+        document.documentElement.classList.add('dark');
+    </script>
+
+</body></html>

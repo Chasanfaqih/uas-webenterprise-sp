@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sleepy Panda Weekly Alert Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons+Round" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#EB5353", // Coral Red for bars and alerts
+              "background-light": "#F3F4F6", // Gray-100 for light mode background
+              "background-dark": "#1A1B2E", // Deep Navy for main background
+              "card-dark": "#252640", // Slightly lighter navy for cards
+              "input-dark": "#2E2F4F", // Input background
+              "text-muted": "#9CA3AF", // Gray text
+            },
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem", // Rounded-xl
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1B2E; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E2F4F; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4B5563; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-white transition-colors duration-200 min-h-screen">
+<nav class="flex items-center justify-between px-6 py-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-none shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<button class="text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 p-2 rounded-full transition">
+<span class="material-icons-outlined text-3xl">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 relative">
+<span class="material-icons-outlined text-4xl text-white">smart_toy</span> 
+</div>
+<h1 class="text-xl md:text-2xl font-bold tracking-wide">Sleepy Panda</h1>
+</div>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-6">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons-outlined text-gray-400">search</span>
+</span>
+<input class="block w-full pl-10 pr-3 py-2.5 rounded-full border-none bg-gray-100 dark:bg-input-dark text-gray-900 dark:text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-card-dark transition-all" placeholder="Search" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-400 overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBum58HhwYZjkjtMczOUKHJkcdFyPRUY4mW3quPHru4sWQpfbpmxbNJvD8IfBIO4AxCxJ4GX9Y9uNHUBuYIenjewDjTcLxtGgX231CxEHtXFhqBG6akQhvx9zta4Do8hDyZ1fMDbL8OjylV6JAHKnXmzFeLfZBCvQeHZQsafdbxy8Kc1_rEWvpHLJ9Vsm_5AqgPvWYQJHTaaCpmb21C2ChoA75FYPDaEZpfxjgQgup4-0L_OYvjYEo0SbLQkU0O_dq8FNVWxZ-b"/>
+</div>
+<span class="hidden sm:block text-sm font-medium text-gray-700 dark:text-gray-300">Halo, Anthony</span>
+</div>
+</nav>
+<main class="p-6 max-w-[1600px] mx-auto space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4 uppercase tracking-wider">Total Users</h3>
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-full border-2 border-white/10">
+<span class="material-icons-outlined text-4xl text-white font-light">person_outline</span>
+</div>
+<span class="text-3xl font-bold">4500</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4 uppercase tracking-wider">Insomnia Cases</h3>
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-full border-2 border-white/10">
+<span class="material-icons-outlined text-4xl text-primary font-light">person_outline</span>
+</div>
+<span class="text-3xl font-bold">900</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4 uppercase tracking-wider">Time to Sleep</h3>
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-full border-2 border-white/10">
+<span class="material-icons-outlined text-4xl text-white font-light">schedule</span>
+</div>
+<span class="text-3xl font-bold">90 min</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<h3 class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4 uppercase tracking-wider">Average Sleep Time</h3>
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-full border-2 border-white/10">
+<span class="material-icons-outlined text-4xl text-white font-light">schedule</span>
+</div>
+<span class="text-3xl font-bold">5.2 h</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-card-dark rounded-3xl p-6 shadow-sm relative overflow-hidden">
+<div class="flex justify-end mb-4">
+<button class="flex items-center gap-2 bg-gray-100 dark:bg-input-dark px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200 dark:hover:bg-white/10 transition">
+                        Weekly
+                        <span class="material-icons-round text-base">expand_more</span>
+</button>
+</div>
+<div class="bg-gray-50 dark:bg-[#2E2F4F] rounded-2xl p-6 h-[500px] flex flex-col relative">
+<div class="absolute top-4 right-4 z-10">
+<button class="flex items-center gap-2 text-xs bg-white/10 dark:bg-black/20 px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white/20 transition backdrop-blur-sm">
+                            12 Agustus - 18 Agustus 2023
+                            <span class="material-icons-round text-sm">expand_more</span>
+</button>
+</div>
+<h3 class="text-lg font-medium mb-8 text-gray-700 dark:text-gray-200">Users</h3>
+<div class="flex-1 flex items-end justify-between px-2 sm:px-8 pb-8 gap-4">
+<div class="absolute left-6 top-20 bottom-16 flex flex-col justify-between text-xs text-gray-400 font-light h-[350px]">
+<span>2500</span>
+<span>2000</span>
+<span>1000</span>
+<span>100</span>
+<span>10</span>
+<span>0</span>
+</div>
+<div class="w-full h-[350px] ml-8 flex items-end justify-around pb-2 border-b border-gray-200 dark:border-white/10">
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary/40 rounded-t-sm h-[15%] relative group-hover:bg-primary/60 transition-all duration-300"></div>
+<span class="text-xs text-gray-400">22:00</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary/40 rounded-t-sm h-[8%] relative group-hover:bg-primary/60 transition-all duration-300"></div>
+<span class="text-xs text-gray-400">23:00</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[40%] relative group-hover:brightness-110 transition-all duration-300 shadow-[0_0_15px_rgba(235,83,83,0.3)]"></div>
+<span class="text-xs text-gray-400">00:00</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[55%] relative group-hover:brightness-110 transition-all duration-300 shadow-[0_0_15px_rgba(235,83,83,0.3)]"></div>
+<span class="text-xs text-gray-400">01:00</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary rounded-t-sm h-[50%] relative group-hover:brightness-110 transition-all duration-300 shadow-[0_0_15px_rgba(235,83,83,0.3)]"></div>
+<span class="text-xs text-gray-400">02:00</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary/40 rounded-t-sm h-[30%] relative group-hover:bg-primary/60 transition-all duration-300"></div>
+<span class="text-xs text-gray-400">03:00</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/12 group h-full justify-end">
+<div class="w-full bg-primary/40 rounded-t-sm h-[25%] relative group-hover:bg-primary/60 transition-all duration-300"></div>
+<span class="text-xs text-gray-400">03:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-3xl p-6 shadow-sm flex flex-col h-full">
+<h2 class="text-xl font-bold mb-6 text-center text-gray-800 dark:text-white">Alert Insomnia Terbaru</h2>
+<div class="space-y-4 overflow-y-auto pr-2 custom-scrollbar flex-1 max-h-[520px]">
+<div class="bg-gray-50 dark:bg-input-dark/50 rounded-xl p-4 border border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] text-gray-400 font-medium">15 Agustus 2023</span>
+<span class="text-[10px] text-gray-500 italic">15 menit yang lalu</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex-shrink-0 mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg">😁</span>
+<span class="text-xs text-gray-300">User ID #12388</span>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-icons-round text-primary text-xs">schedule</span>
+<div class="text-[10px] leading-tight text-gray-400">
+                                        Average Durasi tidur<br/>
+<span class="text-white font-semibold">1 Jam 35 Menit</span>
+</div>
+</div>
+<p class="text-xs text-white font-medium bg-white/5 p-2 rounded-lg border-l-2 border-primary">
+                                    Tidak Tidur selama 36 jam terakhir
+                                </p>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 dark:bg-input-dark/50 rounded-xl p-4 border border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] text-gray-400 font-medium">14 Agustus 2023</span>
+<span class="text-[10px] text-gray-500 italic">1 hari yang lalu</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex-shrink-0 mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg">😄</span>
+<span class="text-xs text-gray-300">User ID #16902</span>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-icons-round text-primary text-xs">schedule</span>
+<div class="text-[10px] leading-tight text-gray-400">
+                                        Average Durasi tidur<br/>
+<span class="text-white font-semibold">1 Jam 20 Menit</span>
+</div>
+</div>
+<p class="text-xs text-white font-medium bg-white/5 p-2 rounded-lg border-l-2 border-primary">
+                                    Tidak Tidur selama 20 jam terakhir
+                                </p>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 dark:bg-input-dark/50 rounded-xl p-4 border border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] text-gray-400 font-medium">13 Agustus 2023</span>
+<span class="text-[10px] text-gray-500 italic">2 hari yang lalu</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex-shrink-0 mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg">😅</span>
+<span class="text-xs text-gray-300">User ID #12402</span>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-icons-round text-primary text-xs">schedule</span>
+<div class="text-[10px] leading-tight text-gray-400">
+                                        Average Durasi tidur<br/>
+<span class="text-white font-semibold">55 Menit</span>
+</div>
+</div>
+<p class="text-xs text-white font-medium bg-white/5 p-2 rounded-lg border-l-2 border-primary">
+                                    Tidak Tidur selama 27 jam terakhir
+                                </p>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 dark:bg-input-dark/50 rounded-xl p-4 border border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] text-gray-400 font-medium">12 Agustus 2023</span>
+<span class="text-[10px] text-gray-500 italic">3 hari yang lalu</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex-shrink-0 mt-1">
+<span class="material-icons-outlined text-primary text-2xl">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg">😅</span>
+<span class="text-xs text-gray-300">User ID #12455</span>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-icons-round text-primary text-xs">schedule</span>
+<div class="text-[10px] leading-tight text-gray-400">
+                                        Average Durasi tidur<br/>
+<span class="text-white font-semibold">1 Jam 1 Menit</span>
+</div>
+</div>
+<p class="text-xs text-white font-medium bg-white/5 p-2 rounded-lg border-l-2 border-primary">
+                                    Tidak Tidur selama 38 jam terakhir
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Check for dark mode preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        } else {
+            // Defaulting to dark as per screenshot request if user hasn't set preference, 
+            // but for correct dual-mode implementation, let's respect system or toggle.
+            // However, the prompt implies "Design ... exactly matching the provided reference image" 
+            // which is dark. I'll force dark mode initially for the demo effect since the reference is dark.
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+</body></html>
